@@ -144,7 +144,7 @@
 - **Belirti:** SequenceSource liste sinira ulastiginda tekrar bastan deger uretiyor
 - **Neden:** value = self._values[self._index % len(self._values)] ile liste sonunda mod aldigim icin tekrar ilk degeri gonduruyor.
 - **Çözüm:** SequenceSource sinifinda degil kullanilan yerde try except ile hata yakalayarak problem cozuldu.
-- **Ders:** hata cikabilecek yerlerde hatayi try except ile yakala
+- **Ders:** Hata sessizce gizlenmesin, görünür olsun. Yakalanacaksa yalnızca raporlamak için yakalansın.
 
 #### Soru 1 : assert_raises_value_error(func, *args, **kwargs) fonksiyonu Sensor sınıfının parametrelerini nasıl iletiyor?
 - Python'da fonksiyon marapetre sayisi sabit degilse disaridan tuple(demet) yada dictionary(sozluk)seklinde paremetre verebiliyoruz.
@@ -159,3 +159,13 @@
 3. Ne ölçtüm, sonuç ne çıktı?
 4. Hangi hatayla karşılaştım, nasıl çözdüm?
 5. Bunu bir sonraki aşamada nerede kullanacağım?
+
+## Haftalık değerlendirme (Cevaplar)
+1. Yapabildiklerim - Siniflarin temel ozelliklerini kullanabiliyorum, metod ve ozellik yazabiliyorum, siniflari ana dosyada kullanabiliyorum, test dosyasi yazip siniflari test edebiliyorum.
+Yapamadiklarim - Gelismis sinif ozelliklerini kullanamiyorum. Gercek sensor verilerini okuyamiyorum. Verilen kararlari eyleyicilere aktaramiyorum.
+2. battary.py - Battery durumunu izlemek icin (kalan kapasite, harcanan enerji gibi) kullanilacak Battery sinifini barindiriyor.
+counter.py -  sayac olusturmak icin kullanabilecegimiz Counter sinifini barindiriyor.
+led.py - led nesnesi ousturabilecegimiz, acip kapatabilecegimiz, durumunu ogrenebilecegimiz, olusturulan ld leri sayabilecegimiz Led sinifini barindiriyor.
+obstacle_decider.py - Okunan sensor verilerine gore karar donduren(SENSOR_HATASI,ASIRI_ISINMA,DUR,YAVAS,ILERI) ObstacleDecider sinifini barindiriyor.
+sensor.py - sensor verilerini okuyabilecegimiz, gecmis okumalari saklayabilecegimiz, hatali okumalari ayirabilecegimiz Sensor sinifini barindirir
+3. < yerine <= yaz, yazdigimizda  - test_decision_table: Test basarisiz: distance=300, temp=45, beklenen=ILERI, gelen=ASIRI_ISINMA 

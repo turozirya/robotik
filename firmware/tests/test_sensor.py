@@ -1,7 +1,7 @@
 import sys
 sys.path.append("lib")
 from sensor import Sensor
-error_count = 0
+from runner import run_tests
 
 class SequenceSource:
 
@@ -102,7 +102,7 @@ def test_read_invalid_value_not_added_to_history():
     s = Sensor("x", "u", 0, 10, source=SequenceSource([5, -1, 7]))
     s.read()
     s.read()
-    s.read()     
+    s.read()        
        
     assert s.history() == [5, 7], f"gecmis yanlis: {s.history()}"
 
@@ -236,43 +236,6 @@ TESTS = [
     test_repr_empty_sensor,
     test_repr_with_data,
 ]
-
-
-def run_tests(tests):
-    global error_count
-    passed = 0
-    failed = []
-
-    for test in tests:
-        try:
-            test()
-        except AssertionError as e:
-            failed.append((test.__name__, str(e)))
-            print(f"[KALDI] {test.__name__}")
-        except IndexError as e:
-                print(f"{e}(\"kaynak tükendi\")")
-                error_count += 1  
-        except Exception:
-                error_count += 1                     
-        else:
-            passed += 1
-            print(f"[GECTI] {test.__name__}")
-
-    print()
-    print("=" * 50)
-    print("TEST RAPORU")
-    print("=" * 50)
-    print(f"Toplam : {len(tests)}")
-    print(f"Gecen  : {passed}")
-    print(f"Kalan  : {len(failed)}")
-    print(f"Hata   : {error_count}")
-
-    if failed:
-        print()
-        print("Kalan testler:")
-        for name, message in failed:
-            print(f"  - {name}: {message or '(mesaj yok)'}")
-
 
 if __name__ == "__main__":
     run_tests(TESTS)

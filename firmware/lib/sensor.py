@@ -1,6 +1,5 @@
 import random
 
-
 class Sensor:
     def __init__(self, name, unit, min_value, max_value, noise=0.0, history_size=20, source=None):
         if min_value >= max_value:
