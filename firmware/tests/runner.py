@@ -2,6 +2,7 @@ def run_tests(tests):
     error_count = 0
     passed = 0
     failed = []
+    errors = []
 
     for test in tests:
         try:
@@ -12,8 +13,8 @@ def run_tests(tests):
          
         except Exception as e:
             error_count += 1
-            failed.append((test.__name__, str(e)))
-            print(f"[KALDI] {test.__name__}")
+            errors.append((test.__name__, str(e)))
+            print(f"[HATA] -{type(e).__name__}-{str(e)} - {test.__name__}")
 
         else:
             passed += 1

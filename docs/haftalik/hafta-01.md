@@ -167,15 +167,6 @@
 - **50 cm** Bu mesafede normal hareket edecek. sinir deger. 50 cm den kucuk mesafe olculurse yavas hareket etmeye baslayacak
 - **45 C** olculen sicaklik degerinin siniri. daha yuksek sicaklik olculurse. Yukek sicaklik uyarisi verip motorlar duracak.
 
-### Hatalar
-
-#### Hata 1: IndexError: list index out of range
-- **Belirti:** IndexError: list index out of range hatasi uretildi,program durdu
-- **Neden:** source=SequenceSource([2, 999, 4]) ile 3 elemanli liste verildiginde 4. okumada index hatasi olusuyor
-- **Çözüm:** SequenceSource sinifinda donen degeri value = self._values[self._index % len(self._values)] ile ayni listeyi bastan dondurdum buda baska bir tasarim hatasina neden oldu. Hata 2 de bunu duzeltim.
-- **Ders:** iter ile nesne olusturuken dongu sonunu kontrol ettir.
-
-
 ## Haftalık değerlendirme (Cuma doldurulacak)
 1. Bu hafta ne öğrendim?
 2. Hangi parçayı `lib/`'e ekledim?

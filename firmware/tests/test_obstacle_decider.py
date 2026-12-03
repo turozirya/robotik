@@ -28,7 +28,8 @@ def test_decision_table():
             errors.append(f"Test basarisiz: distance={distance} temp={temp}, beklenen={expected},gelen={actual}")
     
     if len(errors) > 0 :
-        assert False, f"\n\t*{'\n\t*'.join(errors)}"
+        mesaj = "\n\t*".join(errors)
+        assert False, f"\n\t*{mesaj}"
     
 def test_invalid_thresholds():
     try:
