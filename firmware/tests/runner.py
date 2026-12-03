@@ -9,11 +9,12 @@ def run_tests(tests):
         except AssertionError as e:
             failed.append((test.__name__, str(e)))
             print(f"[KALDI] {test.__name__}")
-        except IndexError as e:
-                print(f"{e}(\"kaynak tükendi\")")
-                error_count += 1  
-        except Exception:
-                error_count += 1                     
+         
+        except Exception as e:
+            error_count += 1
+            failed.append((test.__name__, str(e)))
+            print(f"[KALDI] {test.__name__}")
+
         else:
             passed += 1
             print(f"[GECTI] {test.__name__}")

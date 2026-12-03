@@ -20,21 +20,28 @@ CASES = [
 
 def test_decision_table():
     decider = ObstacleDecider()
-
+    errors = []
     for distance, temp, expected in CASES:
         actual = decider.decide(distance, temp)
-
-        assert actual == expected, (
-            f"Test basarisiz: "
-            f"distance={distance}, "
-            f"temp={temp}, "
-            f"beklenen={expected}, "
-            f"gelen={actual}"
-        )
-
+        
+        if actual != expected:            
+            errors.append(f"Test basarisiz: distance={distance} temp={temp}, beklenen={expected},gelen={actual}")
+    
+    if len(errors) > 0 :
+        assert False, f"\n\t*{'\n\t*'.join(errors)}"
+    
 def test_invalid_thresholds():
     try:
         ObstacleDecider(stop_cm = 50, slow_cm = 20)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError(
+            "Gecersiz esiklerde ValueError bekleniyordu."
+        )
+    
+    try:
+        ObstacleDecider(stop_cm = 20, slow_cm = 20)
     except ValueError:
         pass
     else:

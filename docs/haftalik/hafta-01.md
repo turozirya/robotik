@@ -147,11 +147,34 @@
 - **Ders:** Hata sessizce gizlenmesin, görünür olsun. Yakalanacaksa yalnızca raporlamak için yakalansın.
 
 #### Soru 1 : assert_raises_value_error(func, *args, **kwargs) fonksiyonu Sensor sınıfının parametrelerini nasıl iletiyor?
-- Python'da fonksiyon marapetre sayisi sabit degilse disaridan tuple(demet) yada dictionary(sozluk)seklinde paremetre verebiliyoruz.
-- Fonksiyonlar *args ile tuple, **kwargs ile dictionary seklinde parametre alabiliyor
+- Python'da fonksiyon parapetre sayisi sabit degilse disaridan tuple(demet) yada dictionary(sozluk)seklinde paremetre verebiliyoruz.
+- Fonksiyonlar *args ile tuple, **kwargs ile dictionary seklinde parametre alabiliyo
+- func(*args, **kwargs) cagrisinda bu degerler fonksiyona tekrar dagitiliyor
 
 #### Soru 2 : SequenceSource() parametresiz oluşturulduğunda neden 1, 2, 3… döndürüyor?
 - Bunu sinirsiz sayina nesne olusturabilmek icin yaptim. SequenceSource ile sadece liste dondurdugumuzde liste eleman sayisi kadar okuma yapabiliyorduk. istedigimiz kadar okuma yapabilmek icin parametresiz cagrildiginda index arttirilip deger olarak donduruluyor.
+
+## Gün 5
+### Yaptıklarım
+- ObstacleDecider sinifi yazildi.
+- ObstacleDecider sinifini test etmek icin test_obstacle_decider.py dosyasi yazildi.
+- hafta01_karar.py dosyasi yazildi. Bu dosyada ObstacleDecider sinifi kullanim ornekleri var.
+
+### Kararlar
+
+#### Sinir Kararlari
+- **20 cm** Bu mesafede yavas hareket edecek. sinir deger. 20 cm den kucuk mesafe olculurse duracak
+- **50 cm** Bu mesafede normal hareket edecek. sinir deger. 50 cm den kucuk mesafe olculurse yavas hareket etmeye baslayacak
+- **45 C** olculen sicaklik degerinin siniri. daha yuksek sicaklik olculurse. Yukek sicaklik uyarisi verip motorlar duracak.
+
+### Hatalar
+
+#### Hata 1: IndexError: list index out of range
+- **Belirti:** IndexError: list index out of range hatasi uretildi,program durdu
+- **Neden:** source=SequenceSource([2, 999, 4]) ile 3 elemanli liste verildiginde 4. okumada index hatasi olusuyor
+- **Çözüm:** SequenceSource sinifinda donen degeri value = self._values[self._index % len(self._values)] ile ayni listeyi bastan dondurdum buda baska bir tasarim hatasina neden oldu. Hata 2 de bunu duzeltim.
+- **Ders:** iter ile nesne olusturuken dongu sonunu kontrol ettir.
+
 
 ## Haftalık değerlendirme (Cuma doldurulacak)
 1. Bu hafta ne öğrendim?
@@ -168,4 +191,18 @@ counter.py -  sayac olusturmak icin kullanabilecegimiz Counter sinifini barindir
 led.py - led nesnesi ousturabilecegimiz, acip kapatabilecegimiz, durumunu ogrenebilecegimiz, olusturulan ld leri sayabilecegimiz Led sinifini barindiriyor.
 obstacle_decider.py - Okunan sensor verilerine gore karar donduren(SENSOR_HATASI,ASIRI_ISINMA,DUR,YAVAS,ILERI) ObstacleDecider sinifini barindiriyor.
 sensor.py - sensor verilerini okuyabilecegimiz, gecmis okumalari saklayabilecegimiz, hatali okumalari ayirabilecegimiz Sensor sinifini barindirir
-3. < yerine <= yaz, yazdigimizda  - test_decision_table: Test basarisiz: distance=300, temp=45, beklenen=ILERI, gelen=ASIRI_ISINMA 
+3. - < yerine <= yaz, yazdigimizda  - test_decision_table: Test basarisiz: distance=300, temp=45, beklenen=ILERI, gelen=ASIRI_ISINMA
+- distance > self.stop_cm: kucuktur buyuktur ile degistirilince kalan testler
+
+  - test_decision_table: 
+        *Test basarisiz: distance=0 temp=25, beklenen=DUR,gelen=YAVAS
+        *Test basarisiz: distance=19.9 temp=25, beklenen=DUR,gelen=YAVAS
+        *Test basarisiz: distance=49.9 temp=25, beklenen=YAVAS,gelen=DUR
+        *Test basarisiz: distance=50 temp=25, beklenen=ILERI,gelen=DUR
+        *Test basarisiz: distance=300 temp=45, beklenen=ILERI,gelen=DUR
+  - test_custom_thresholds: 15 cm icin SLOW bekleniyordu, gelen: DUR 
+4. Hangi Hatalar: 
+- Sinif icinde fonksiyon isimleri ile degisken isimlerini ayni yapma hatasi. ayni hata 2 kere yapildi.
+- value = self._values[self._index % len(self._values)] ile liste sonunda terrar basa donmesini sagladim buda hata olustugunda hatayi gizledi.
+
+5. sensor sinifinda simdilik rasgele okunan degerler source parametresi ile gercek sensor pinlerinden deger okuyacak
